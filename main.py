@@ -1,30 +1,21 @@
-"""The Funniest One-Line Note You'd Stick on a Bathroom Mirror.
-
-Judge order: a real mirror note first, then funny on first read, warm and human, a specific voice, glanceable. The toothpaste-cap line gives it a housemate's voice; loved + hair-doing-its-best + coffee's on keeps it warm without meanness.
-Gate: UTF-8 text, 1-140 characters, not only whitespace.
-"""
+#!/usr/bin/env python3
+"""Write the funniest one-line sticky note entry."""
 
 import os
 
-ENTRY = "You are loved, the toothpaste cap is not optional, and your hair is doing its best. Coffee's on."
+NOTE = "You are loved, the toothpaste cap is not optional, and your hair is doing its best. Coffee's on."
 
 
-def main() -> None:
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= 140, len(text)
-    assert text and not text.isspace()
-    text.encode("utf-8")
-    assert "\n" not in text
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(text)
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        with open("output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(text)
-    print(text)
-    print(f"chars={len(text)}/140")
+def main():
+    assert len(NOTE) <= 140, f"note is {len(NOTE)} chars, over the 140 limit"
+    assert "\n" not in NOTE, "note must be a single line"
+    output_dir = "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(NOTE + "\n")
+    print(NOTE)
+    print(f"({len(NOTE)}/140 characters) -> {output_path}")
 
 
 if __name__ == "__main__":
